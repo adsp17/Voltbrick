@@ -2,6 +2,7 @@
 
 **Event:** Agora Edtech Sprint (HCM) by VisionTech  
 **Deadline:** Dec 29, 2026 @ 5:00 AM GMT+7  
+**Live Demo:** https://voltbrick.vercel.app/  
 **Repository:** https://github.com/adsp17/Hackanton-Agora-Edtech-Sprint-HCM-
 
 ---

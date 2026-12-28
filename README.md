@@ -2,7 +2,8 @@
 
 **True LEGO-style electronics with zero loose wires: even the wires are conductive LEGO bricks you stack directly onto component studs.**
 
-Built for **Agora Edtech Sprint (HCM)** by VisionTech.
+- **Live Demo:** https://voltbrick.vercel.app/
+- **Event:** **Agora Edtech Sprint (HCM)** by VisionTech
 
 ---
 
