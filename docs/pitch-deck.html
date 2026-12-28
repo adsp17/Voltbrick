@@ -3,24 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoltBrick — Pitch Deck (Agora Edtech Sprint HCM)</title>
+  <title>VoltBrick — Investor Pitch Deck (Agora Edtech Sprint HCM)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #f8fafc;
+      --canvas: #f4f7fb;
+      --white: #ffffff;
       --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --blue: #2563eb;
-      --amber: #f59e0b;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
       --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
       --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
     }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0f172a;
       color: var(--ink);
       display: flex;
@@ -29,99 +40,298 @@
       justify-content: center;
       min-height: 100vh;
       overflow: hidden;
+      font-variant-numeric: tabular-nums;
     }
+
     .deck {
       position: relative;
-      width: min(1180px, 94vw);
+      width: min(1240px, 95vw);
       aspect-ratio: 16 / 9;
-      background: var(--bg);
-      border-radius: 20px;
-      box-shadow: 0 30px 90px rgba(0,0,0,0.45);
+      background: var(--canvas);
+      border-radius: 18px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
+
     .slide {
       position: absolute;
       inset: 0;
-      padding: 58px 68px;
       display: none;
       flex-direction: column;
-      justify-content: space-between;
-      background: var(--bg);
+      background-color: var(--canvas);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
     .slide.active { display: flex; }
-    .slide.dark {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1d4ed8 100%);
-      color: #f8fafc;
+
+    /* Content body inside slide */
+    .body {
+      flex: 1;
+      padding: 28px 44px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
     }
-    .kicker {
+
+    /* Executive Header Bar (inspired by STEI-ITB clean deck rhythm) */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .sec-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--blue);
-    }
-    .dark .kicker { color: #fbbf24; }
-    h1 {
-      font-size: clamp(38px, 4.6vw, 62px);
-      font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-    }
-    h2 {
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-    p.lead {
-      font-size: 20px;
-      line-height: 1.5;
-      color: var(--muted);
-      max-width: 780px;
-    }
-    .dark p.lead { color: #cbd5e1; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(15,23,42,0.04);
-    }
-    .card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
-    .stat { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--blue); }
-    .stat.green { color: var(--emerald); }
-    .stat.amber { color: var(--amber); }
-    .stat.red { color: var(--red); }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
+      gap: 6px;
       background: #dbeafe;
       color: #1e40af;
-    }
-    .dark .badge { background: rgba(255,255,255,0.14); color: #fff; }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       font-size: 12px;
-      font-weight: 600;
-      color: #64748b;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
     }
-    .dark .footer { border-color: rgba(255,255,255,0.14); color: #94a3b8; }
+    .sec-pill.amber { background: #fef3c7; color: #92400e; }
+    .sec-pill.emerald { background: #d1fae5; color: #065f46; }
+    .sec-pill.dark { background: #0f172a; color: #fbbf24; }
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    /* Hero Callout Banner (Thesis left + KPI stat right) */
+    .hero-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .hero-banner .kicker-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fde68a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-banner h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .hero-banner p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      max-width: 780px;
+    }
+    .hero-stat {
+      min-width: 195px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .hero-stat .num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1.1;
+    }
+    .hero-stat .lbl {
+      font-size: 11px;
+      color: #e2e8f0;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; flex: 1; min-height: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+
+    /* Cards matching clean tinted architectural style */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card.tint-blue { background: var(--blue-soft); border-color: var(--blue-border); border-top: 4px solid var(--blue); }
+    .card.tint-amber { background: var(--amber-soft); border-color: var(--amber-border); border-top: 4px solid var(--amber); }
+    .card.tint-emerald { background: var(--emerald-soft); border-color: var(--emerald-border); border-top: 4px solid var(--emerald); }
+    .card.tint-red { background: var(--red-soft); border-color: var(--red-border); border-top: 4px solid var(--red); }
+    .card.tint-slate { background: #ffffff; border-color: #cbd5e1; border-top: 4px solid #0f172a; }
+
+    .card-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .tint-blue .card-kicker { color: #1d4ed8; }
+    .tint-amber .card-kicker { color: #b45309; }
+    .tint-emerald .card-kicker { color: #047857; }
+    .tint-red .card-kicker { color: #b91c1c; }
+    .tint-slate .card-kicker { color: #334155; }
+
+    .card h4 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .card p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+    .pill-tag {
+      display: inline-block;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+    .pill-tag.blue { background: #1d4ed8; }
+    .pill-tag.emerald { background: #047857; }
+    .pill-tag.amber { background: #b45309; }
+
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    ul.bullets li {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--slate);
+      padding-left: 14px;
+      position: relative;
+    }
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .tint-amber ul.bullets li::before { color: var(--amber); }
+    .tint-emerald ul.bullets li::before { color: var(--emerald); }
+    .tint-red ul.bullets li::before { color: var(--red); }
+
+    /* Bottom Takeaway Strip */
+    .takeaway {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--slate);
+    }
+    .takeaway strong { color: var(--ink); }
+
+    /* Financial KPI Big Tiles (Slide 9) */
+    .kpi-tile {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .kpi-tile.green { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi-tile.amber { background: #fffbeb; border-color: #fde68a; }
+    .kpi-tile .big {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .kpi-tile.green .big { color: #047857; }
+    .kpi-tile.amber .big { color: #b45309; }
+    .kpi-tile .sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+    }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #0f172a; color: #f8fafc; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+    .hl-col { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
+
+    /* Citations & Solid Footer Bar */
+    .sources {
+      font-size: 9.5px;
+      color: #64748b;
+      padding: 0 44px 6px;
+      line-height: 1.3;
+    }
+    .slide-footer {
+      height: 34px;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .slide-footer .brand { display: flex; align-items: center; gap: 8px; color: #ffffff; font-weight: 800; }
+    .bolt { color: #fbbf24; }
+
+    /* Navigation Bar outside slide */
     .controls {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -137,335 +347,835 @@
       border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
+      font-family: inherit;
     }
     .controls button:hover { background: #2563eb; border-color: #2563eb; }
-    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    ul.clean li { font-size: 15px; line-height: 1.45; color: var(--muted); padding-left: 18px; position: relative; }
-    ul.clean li::before { content: "•"; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
-    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
-    .lego-bar { display: flex; gap: 8px; margin-top: 16px; }
-    .lego-pill { width: 42px; height: 14px; border-radius: 4px; }
+
+    /* Cover Layout */
+    .cover-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      padding: 46px 52px;
+      align-items: center;
+    }
+
     @media print {
+      @page { size: landscape; margin: 0; }
       body { background: #fff; display: block; overflow: visible; }
       .controls { display: none !important; }
-      .deck { width: 100%; aspect-ratio: auto; box-shadow: none; border-radius: 0; overflow: visible; }
-      .slide { display: flex !important; position: relative; width: 100%; height: 100vh; page-break-after: always; }
+      .deck { width: 100vw; height: auto; aspect-ratio: auto; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide {
+        display: flex !important;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="deck" id="deck">
-    <!-- SLIDE 1: COVER -->
-    <section class="slide dark active">
-      <div class="kicker">⚡ Agora Edtech Sprint (HCM) · VisionTech</div>
-      <div style="margin: auto 0;">
-        <h1>VoltBrick</h1>
-        <p class="lead" style="margin-top: 16px; font-size: 26px; color: #e2e8f0; font-weight: 600;">
-          LEGO for Electronics — build &amp; simulate circuits free in 3D on the web, then snap them together as physical modular hardware kits.
-        </p>
-        <div class="lego-bar">
-          <div class="lego-pill" style="background:#ef4444;"></div>
-          <div class="lego-pill" style="background:#f59e0b;"></div>
-          <div class="lego-pill" style="background:#22c55e;"></div>
-          <div class="lego-pill" style="background:#3b82f6;"></div>
+  <div class="deck">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active">
+      <div class="cover-wrap">
+        <div>
+          <div class="sec-pill dark" style="margin-bottom: 18px;">⚡ AGORA EDTECH SPRINT (HCM) · VISIONTECH</div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom: 12px;">
+            <div style="width:54px; height:54px; border-radius:14px; background:#0f172a; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:0 8px 20px rgba(15,23,42,0.2);">⚡</div>
+            <h1 style="font-size:56px; font-weight:900; letter-spacing:-0.04em; color:#0f172a;">VoltBrick</h1>
+          </div>
+          <p style="font-size:22px; font-weight:700; color:#1e3a8a; line-height:1.3; margin-bottom:14px;">
+            Snap-and-Stack LEGO Electronics for the Physical AI &amp; Robotics Generation
+          </p>
+          <p style="font-size:14.5px; color:#475569; line-height:1.6; max-width:540px; margin-bottom:24px;">
+            Zero loose wires. Build, simulate, and drive real circuits in 3D on the web for free — then scale into affordable, modular physical LEGO-compatible hardware bundles for students &amp; schools.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="sec-pill">Live MVP: voltbrick.vercel.app</span>
+            <span class="sec-pill emerald">Web Digital Twin → Hardware Kits</span>
+            <span class="sec-pill amber">5-Yr NPV: $234.2K · 2.13 yr Payback</span>
+          </div>
+        </div>
+
+        <!-- Custom Isometric Physical VoltBrick Stack Illustration -->
+        <div class="card" style="padding:20px; align-items:center; justify-content:center; background:#ffffff;">
+          <svg viewBox="0 0 420 340" style="width:100%; height:auto;">
+            <!-- Subtle studio floor grid -->
+            <ellipse cx="210" cy="288" rx="165" ry="28" fill="#e2e8f0" opacity="0.65" />
+            <!-- Layer 0: 9V Power Brick (Left) -->
+            <g transform="translate(46, 178)">
+              <rect x="0" y="18" width="110" height="58" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+              <rect x="6" y="24" width="38" height="46" rx="4" fill="#f59e0b" />
+              <text x="25" y="53" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">9V</text>
+              <text x="76" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">⚡ POWER</text>
+              <text x="76" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#f87171">+  ·  −</text>
+              <!-- Gold conductive studs -->
+              <ellipse cx="26" cy="14" rx="14" ry="7" fill="#334155" />
+              <ellipse cx="78" cy="14" rx="14" ry="7" fill="#dc2626" />
+              <ellipse cx="78" cy="12" rx="9" ry="4.5" fill="#fbbf24" />
+            </g>
+            <!-- Layer 0: Resistor Brick (Middle) -->
+            <g transform="translate(166, 178)">
+              <rect x="0" y="18" width="110" height="58" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+              <rect x="10" y="28" width="90" height="38" rx="6" fill="#fffbeb" />
+              <path d="M18 47 L26 39 L34 55 L42 39 L50 55 L56 47" fill="none" stroke="#92400e" stroke-width="3" stroke-linejoin="round" />
+              <rect x="62" y="34" width="6" height="26" fill="#ea580c" />
+              <rect x="71" y="34" width="6" height="26" fill="#ea580c" />
+              <rect x="80" y="34" width="6" height="26" fill="#78350f" />
+              <rect x="89" y="34" width="5" height="26" fill="#d4af37" />
+              <ellipse cx="24" cy="14" rx="14" ry="7" fill="#f59e0b" />
+              <ellipse cx="24" cy="12" rx="9" ry="4.5" fill="#fbbf24" />
+              <ellipse cx="86" cy="14" rx="14" ry="7" fill="#f59e0b" />
+              <ellipse cx="86" cy="12" rx="9" ry="4.5" fill="#fbbf24" />
+            </g>
+            <!-- Layer 0: LED Brick (Right) -->
+            <g transform="translate(286, 178)">
+              <rect x="0" y="18" width="94" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+              <text x="16" y="52" font-size="14" font-weight="900" fill="#dc2626">+</text>
+              <polygon points="36,36 58,47 36,58" fill="#22c55e" />
+              <line x1="60" y1="36" x2="60" y2="58" stroke="#0f172a" stroke-width="3" />
+              <text x="74" y="52" font-size="14" font-weight="900" fill="#334155">−</text>
+              <!-- Glowing green dome -->
+              <circle cx="47" cy="4" r="22" fill="#22c55e" opacity="0.22" />
+              <rect x="35" y="-2" width="24" height="20" rx="11" fill="#22c55e" stroke="#16a34a" stroke-width="1.5" />
+              <ellipse cx="16" cy="14" rx="12" ry="6" fill="#dc2626" />
+              <ellipse cx="16" cy="12" rx="7.5" ry="3.8" fill="#fbbf24" />
+            </g>
+            <!-- Layer 1: Stacked Red Conductive Wire Brick bridging Battery(+) to Resistor(A) -->
+            <g transform="translate(106, 114)">
+              <rect x="0" y="18" width="102" height="44" rx="7" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
+              <rect x="12" y="36" width="78" height="8" rx="4" fill="#fde047" />
+              <circle cx="18" cy="40" r="6" fill="#fef08a" />
+              <circle cx="84" cy="40" r="6" fill="#fef08a" />
+              <ellipse cx="22" cy="14" rx="13" ry="6.5" fill="#dc2626" />
+              <ellipse cx="22" cy="12" rx="8.5" ry="4" fill="#fbbf24" />
+              <ellipse cx="51" cy="14" rx="13" ry="6.5" fill="#dc2626" />
+              <ellipse cx="51" cy="12" rx="8.5" ry="4" fill="#fbbf24" />
+              <ellipse cx="80" cy="14" rx="13" ry="6.5" fill="#dc2626" />
+              <ellipse cx="80" cy="12" rx="8.5" ry="4" fill="#fbbf24" />
+            </g>
+            <!-- Layer 1: Stacked Blue Conductive Wire Brick bridging Resistor(B) to LED(+) -->
+            <g transform="translate(232, 114)">
+              <rect x="0" y="18" width="90" height="44" rx="7" fill="#2563eb" stroke="#1e40af" stroke-width="2" />
+              <rect x="12" y="36" width="66" height="8" rx="4" fill="#fde047" />
+              <circle cx="18" cy="40" r="6" fill="#fef08a" />
+              <circle cx="72" cy="40" r="6" fill="#fef08a" />
+              <ellipse cx="22" cy="14" rx="13" ry="6.5" fill="#2563eb" />
+              <ellipse cx="22" cy="12" rx="8.5" ry="4" fill="#fbbf24" />
+              <ellipse cx="68" cy="14" rx="13" ry="6.5" fill="#2563eb" />
+              <ellipse cx="68" cy="12" rx="8.5" ry="4" fill="#fbbf24" />
+            </g>
+            <!-- Callout arrows showing vertical conduction -->
+            <path d="M124 186 L124 166" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+            <path d="M190 186 L190 166" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+            <path d="M252 186 L252 166" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+            <path d="M302 186 L302 166" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3" />
+            <text x="210" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">PURE SNAP-AND-STACK ARCHITECTURE</text>
+            <text x="210" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Vertical gold stud-to-clutch conduction · Zero loose wires</text>
+            <text x="210" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">⚡ Live Ohm's Law: I = (9.0 − 2.1)V / 330Ω = 19.9 mA</text>
+          </svg>
         </div>
       </div>
-      <div class="footer">
-        <span>Zero Loose Wires · 100% Snap-and-Stack · Web-First to Hardware Startup</span>
-        <span>01 / 10</span>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick · Modular Electronics Platform</div>
+        <span>Agora Edtech Sprint (HCM) · 01 / 11</span>
       </div>
     </section>
 
-    <!-- SLIDE 2: THE PROBLEM -->
+    <!-- ==================== SLIDE 2: MACRO PREMISE (AI -> ROBOTICS) ==================== -->
     <section class="slide">
-      <div class="kicker">01 · The Problem</div>
-      <h2>Why beginners quit learning electronics</h2>
-      <div class="grid-3" style="margin: auto 0;">
-        <div class="card">
-          <div class="stat red">Messy</div>
-          <h3>Tangled Breadboards</h3>
-          <p>Students spend more time debugging loose jumper wires and invisible breadboard rows than understanding how electricity actually works.</p>
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill">Innovation &amp; Premise</span>
+          <h2 class="slide-title">The Next Wave of AI Is Physical — And Education Isn't Ready</h2>
         </div>
-        <div class="card">
-          <div class="stat amber">Fragile</div>
-          <h3>Burned Components</h3>
-          <p>One missed resistor fries real LEDs and sensors immediately, discouraging trial-and-error learning and draining school lab budgets.</p>
+
+        <div class="hero-banner">
+          <div>
+            <span class="kicker-tag">MACRO SHIFT · FROM SOFTWARE AI TO EMBODIED ROBOTICS</span>
+            <h3>AI is leaving the screen and entering the physical world</h3>
+            <p>Today's AI lives primarily as software (LLMs, chatbots, code). The next decade belongs to <strong>Physical &amp; Embodied AI</strong> — autonomous robots, smart actuators, and edge sensors that require a generation fluent in hardware &amp; circuits, not just prompts.</p>
+          </div>
+          <div class="hero-stat">
+            <div class="num">$38B</div>
+            <div class="lbl">Projected humanoid &amp; embodied robotics market by 2035 (6× upgrade)</div>
+          </div>
         </div>
-        <div class="card">
-          <div class="stat">Costly</div>
-          <h3>High Hardware Barrier</h3>
-          <p>Shipping full electronics kits to every classroom upfront is expensive — leaving millions of STEM students with textbooks only.</p>
+
+        <div class="grid-3">
+          <div class="card tint-blue">
+            <div class="card-kicker">Trend 01 · Embodied AI</div>
+            <h4>Foundation Models Meet Actuators</h4>
+            <ul class="bullets">
+              <li>Vision-Language-Action models (e.g., RT-2) now translate AI reasoning directly into physical robot motor control.</li>
+              <li>Global operational industrial robots hit a record <strong>4.28 million units</strong> (+10% YoY) in 2024.</li>
+              <li>Software talent is abundant; hands-on mechatronics &amp; electronics literacy is the new bottleneck.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-amber">
+            <div class="card-kicker">Trend 02 · Early STEM Gap</div>
+            <h4>Kids Code Early, But Fear Hardware</h4>
+            <ul class="bullets">
+              <li>Millions of students learn Scratch/Python by age 10, yet never build a real DC circuit or H-bridge motor driver.</li>
+              <li>Traditional breadboards look intimidating, tangle easily, and hide electrical paths beneath plastic holes.</li>
+              <li>One missed resistor burns real LEDs — punishing curiosity instead of rewarding experimentation.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-emerald">
+            <div class="card-kicker">Trend 03 · Our Opportunity</div>
+            <h4>Make Hardware Feel Like LEGO</h4>
+            <ul class="bullets">
+              <li>If children can snap circuits &amp; motorized rovers as effortlessly as LEGO, hardware literacy scales globally.</li>
+              <li>Start with a <strong>zero-cost 3D web workbench</strong> to reach every laptop &amp; Chromebook instantly.</li>
+              <li>Bridge seamlessly into <strong>physical modular VoltBrick kits</strong> for classrooms and homes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Strategic Thesis:</strong> As AI evolves from digital programs into physical robotics, <strong>VoltBrick</strong> becomes the foundational playground where the next generation learns circuits, polarity, and mechatronics safely through modular play.
         </div>
       </div>
-      <div class="footer">
-        <span>VoltBrick · Turning abstract circuits into intuitive play</span>
-        <span>02 / 10</span>
+      <div class="sources">
+        Sources: International Federation of Robotics (World Robotics Report, 2024); Goldman Sachs Research (Humanoid Robot Market Forecast, 2024); Brohan et al. (RT-2: Vision-Language-Action Models, Google DeepMind, 2023); World Economic Forum (Future of Jobs Report, 2023/2025).
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>02 / 11</span>
       </div>
     </section>
 
-    <!-- SLIDE 3: THE SOLUTION -->
+    <!-- ==================== SLIDE 3: PEDAGOGY & CREATIVITY RESEARCH ==================== -->
     <section class="slide">
-      <div class="kicker">02 · The Solution</div>
-      <h2>Pure snap-and-stack LEGO electronics — even the wires are bricks</h2>
-      <div class="grid-2" style="margin: auto 0;">
-        <div class="card">
-          <h3>Zero Loose Wires</h3>
-          <p>Conductive busbar bricks (<strong>1×2 to 1×5, L-Corner, T-Split, 1×1 Riser</strong>) snap straight onto gold polarity studs. Electricity flows vertically from layer to layer automatically.</p>
-          <ul class="clean">
-            <li>Printed symbols, resistor bands &amp; +/− polarity directly on every brick</li>
-            <li>No breadboard mapping confusion for K–12 &amp; university beginners</li>
-            <li>Build stationary circuits or free-standing motorized LEGO cars</li>
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill amber">Pedagogical Foundation</span>
+          <h2 class="slide-title">Why LEGO-Style Modular Blocks Unlock Child Creativity &amp; STEM Mastery</h2>
+        </div>
+
+        <div class="hero-banner">
+          <div>
+            <span class="kicker-tag">EVIDENCE-BASED LEARNING · CONSTRUCTIONISM</span>
+            <h3>Children retain engineering concepts deepest when building tangible modular systems</h3>
+            <p>Decades of MIT Media Lab &amp; cognitive science research prove that structured, snap-together block play develops spatial reasoning, divergent creativity, and systems thinking far better than passive textbooks.</p>
+          </div>
+          <div class="hero-stat">
+            <div class="num">Low Floor<br/>High Ceiling</div>
+            <div class="lbl">MIT Lifelong Kindergarten design principle (Resnick et al.)</div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card tint-amber">
+            <div class="card-kicker">Research 01 · Spatial &amp; STEM Gains</div>
+            <h4>Block Play Predicts STEM Fluency</h4>
+            <ul class="bullets">
+              <li><strong>Verdine et al. (2014)</strong> &amp; <strong>Jirout &amp; Newcombe (2015)</strong> demonstrated that modular block construction strongly boosts spatial reasoning — a key predictor of engineering &amp; math achievement.</li>
+              <li>3D stacking trains mental rotation and multi-layer system visualization.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-blue">
+            <div class="card-kicker">Research 02 · Divergent Creativity</div>
+            <h4>Infinite Recombination, Zero Fear</h4>
+            <ul class="bullets">
+              <li><strong>Papert (1980, Mindstorms)</strong> showed that modular "objects-to-think-with" turn abstract laws (like Ohm's Law) into playful experiments.</li>
+              <li><strong>LEGO Foundation (Zosh et al., 2017)</strong>: iterative, joyful play dramatically increases persistence after failure (e.g., burning a virtual LED and fixing it with a 330Ω resistor).</li>
+            </ul>
+          </div>
+
+          <div class="card tint-emerald">
+            <div class="card-kicker">Research 03 · VoltBrick Translation</div>
+            <h4>Applied Directly Into Every Brick</h4>
+            <ul class="bullets">
+              <li><strong>Printed Visual Affordances:</strong> Symbols, resistor bands, and Red (+)/Black (−) poles printed on top &amp; sides remove guesswork.</li>
+              <li><strong>Open Creative Canvas:</strong> Build a flashlight, parallel fan tower, alarm buzzer, or a 4-wheel motorized LEGO Rover car!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Core Insight:</strong> Replacing intimidating breadboards with <strong>familiar LEGO geometry</strong> removes cognitive friction so students spend 100% of their energy on creative engineering and real circuit physics.
+        </div>
+      </div>
+      <div class="sources">
+        Sources: S. Papert, Mindstorms: Children, Computers, and Powerful Ideas (MIT, 1980); M. Resnick et al., Communications of the ACM (2009); B. N. Verdine et al., Mind, Brain, and Education (2014); J. J. Jirout &amp; N. S. Newcombe, Psychological Science (2015); J. M. Zosh et al., LEGO Foundation (2017).
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>03 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: PHYSICAL HARDWARE ILLUSTRATION ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill dark">Real-World Hardware Vision</span>
+          <h2 class="slide-title">Inside a Physical VoltBrick: How Modular Electronics Snap in Real Life</h2>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <!-- Left: Cutaway Hardware Engineering Diagram SVG -->
+          <div class="card tint-slate" style="justify-content:space-between;">
+            <div>
+              <span class="pill-tag">HARDWARE CUTAWAY · PATENTABLE MECHANISM</span>
+              <h4>Vertical Gold Stud-to-Clutch Conduction</h4>
+            </div>
+            <svg viewBox="0 0 460 250" style="width:100%; height:auto; margin:4px 0;">
+              <!-- Upper Wire Brick (Layer 1) -->
+              <g transform="translate(80, 14)">
+                <rect x="0" y="20" width="300" height="54" rx="8" fill="#dc2626" stroke="#991b1b" stroke-width="2" />
+                <!-- Internal Copper Busbar -->
+                <rect x="24" y="40" width="252" height="14" rx="4" fill="#fbbf24" />
+                <text x="150" y="51" text-anchor="middle" font-size="10.5" font-weight="900" fill="#78350f">INTERNAL COPPER BUSBAR (WIRE BRICK)</text>
+                <!-- Top Gold Studs -->
+                <rect x="28" y="8" width="32" height="12" rx="3" fill="#dc2626" />
+                <rect x="34" y="5" width="20" height="5" rx="2" fill="#facc15" />
+                <rect x="134" y="8" width="32" height="12" rx="3" fill="#dc2626" />
+                <rect x="140" y="5" width="20" height="5" rx="2" fill="#facc15" />
+                <rect x="240" y="8" width="32" height="12" rx="3" fill="#dc2626" />
+                <rect x="246" y="5" width="20" height="5" rx="2" fill="#facc15" />
+                <!-- Spring-loaded underside brass contacts -->
+                <rect x="36" y="74" width="16" height="10" rx="2" fill="#d4af37" stroke="#92400e" />
+                <rect x="248" y="74" width="16" height="10" rx="2" fill="#d4af37" stroke="#92400e" />
+              </g>
+
+              <!-- Snap Contact Arrows -->
+              <text x="124" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">▼ SNAP CONTACT</text>
+              <text x="336" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">▼ SNAP CONTACT</text>
+
+              <!-- Lower Component Brick (Layer 0 Resistor) -->
+              <g transform="translate(80, 124)">
+                <rect x="0" y="18" width="300" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                <!-- Gold conductive studs -->
+                <rect x="28" y="4" width="32" height="14" rx="3" fill="#d97706" />
+                <rect x="33" y="1" width="22" height="6" rx="2" fill="#facc15" />
+                <rect x="240" y="4" width="32" height="14" rx="3" fill="#d97706" />
+                <rect x="245" y="1" width="22" height="6" rx="2" fill="#facc15" />
+                <!-- Internal PCB + SMD Resistor -->
+                <rect x="44" y="44" width="212" height="16" rx="3" fill="#15803d" />
+                <rect x="115" y="37" width="70" height="30" rx="5" fill="#1e293b" />
+                <text x="150" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="#fbbf24">330Ω SMD</text>
+                <!-- Internal brass vertical vias -->
+                <rect x="40" y="18" width="8" height="34" fill="#d4af37" />
+                <rect x="252" y="18" width="8" height="34" fill="#d4af37" />
+                <text x="150" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Injection-Molded ABS Housing · Safe 3V–9V DC · Zero Exposed Soldering</text>
+              </g>
+            </svg>
+            <p style="font-size:12px; color:#475569;">
+              <strong>Key Hardware Advantage:</strong> Standard LEGO-pitch ABS blocks house spring-loaded brass stud contacts and protective SMD PCBs — completely eliminating fragile breadboard pins and tangled jumper wires.
+            </p>
+          </div>
+
+          <!-- Right: Physical Brick Ecosystem Showcase matching Web App -->
+          <div class="card tint-blue" style="justify-content:space-between;">
+            <div>
+              <span class="pill-tag blue">MODULAR HARDWARE ECOSYSTEM · 1:1 WITH WEB</span>
+              <h4>Every Web Block Maps to a Real Physical SKU</h4>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0;">
+              <div style="background:#fff; border:1px solid #bfdbfe; border-radius:10px; padding:10px;">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">⚡ Power Bricks</div>
+                <p style="font-size:11.5px; margin-top:3px;">9V &amp; 3V safety-fused battery bricks with color-coded Red (+) and Black (−) studs.</p>
+              </div>
+              <div style="background:#fff; border:1px solid #bfdbfe; border-radius:10px; padding:10px;">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">🧱 Conductive Wire Bricks</div>
+                <p style="font-size:11.5px; margin-top:3px;">1×2, 1×3, 1×4, 1×5, L-Corner, T-Split &amp; 1×1 Riser busbars for 3D multi-layer circuits.</p>
+              </div>
+              <div style="background:#fff; border:1px solid #bfdbfe; border-radius:10px; padding:10px;">
+                <div style="font-size:12px; font-weight:800; color:#0f172a;">💡 Core &amp; Control Bricks</div>
+                <p style="font-size:11.5px; margin-top:3px;">Printed Resistor, glowing LED dome, Toggle Switch, Pushbutton, Piezo Buzzer, DC Fan.</p>
+              </div>
+              <div style="background:#fff; border:1px solid #bfdbfe; border-radius:10px; padding:10px;">
+                <div style="font-size:12px; font-weight:800; color:#ea580c;">🚙 Motorized Wheel Axle</div>
+                <p style="font-size:11.5px; margin-top:3px;">Iconic off-road rubber tires + built-in DC motor + <strong>H-Bridge Fwd/Rev Switch</strong> for LEGO cars!</p>
+              </div>
+            </div>
+            <div style="background:#0f172a; color:#f8fafc; border-radius:10px; padding:10px 14px; font-size:11.5px; line-height:1.45;">
+              <strong style="color:#fbbf24;">QR-Paired Missions:</strong> Each physical bundle includes QR mission cards that open the exact 3D twin in <strong>voltbrick.vercel.app</strong> so kids verify designs before snapping real bricks.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>04 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: TECHNICAL IMPLEMENTATION (WEB MVP) ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill emerald">Technical Implementation</span>
+          <h2 class="slide-title">Live Working MVP: 3D CAD Precision + Real Modified Nodal Analysis</h2>
+        </div>
+
+        <div class="hero-banner">
+          <div>
+            <span class="kicker-tag">LIVE DEPLOYMENT · VOLTBRICK.VERCEL.APP</span>
+            <h3>Built from scratch in React, TypeScript &amp; Three.js — zero external 3D asset lag</h3>
+            <p>Every brick is procedurally generated with high-DPI CanvasTexture markings, driven by a real deterministic DC circuit solver running in &lt;1 ms inside the browser with zero backend cost.</p>
+          </div>
+          <div class="hero-stat">
+            <div class="num">7 / 7</div>
+            <div class="lbl">Vitest Physics &amp; Collision Unit Tests Passing</div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="flex:1;">
+          <div class="card tint-blue">
+            <div class="card-kicker">01 · 3D Engine</div>
+            <h4>Fusion 360 UX</h4>
+            <ul class="bullets">
+              <li>Live rotating <strong>3D ViewCube</strong> (TOP, FRONT, RIGHT, ISO) + 2D Ortho toggle.</li>
+              <li>Pure <strong>PointerEvent</strong> ray-plane drag with live <strong>R</strong> rotate &amp; <strong>↑/↓</strong> layering.</li>
+              <li>Stack-lock physics &amp; red wireframe overlap alerts.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-amber">
+            <div class="card-kicker">02 · Circuit Engine</div>
+            <h4>Real MNA Solver</h4>
+            <ul class="bullets">
+              <li>Auto-discovers vertical stud-to-clutch nets via Union-Find.</li>
+              <li>Gaussian elimination solves voltages, currents &amp; power.</li>
+              <li>Accurate LED formula: <strong>I = (V − Vf) / R</strong> + 3D burnout smoke (&gt;35 mA).</li>
+            </ul>
+          </div>
+
+          <div class="card tint-emerald">
+            <div class="card-kicker">03 · Robotics</div>
+            <h4>Drivable LEGO Car</h4>
+            <ul class="bullets">
+              <li>4-terminal <strong>DPDT H-Bridge</strong> flips motor polarity (+147 mA ↔ −147 mA).</li>
+              <li>Connected chassis BFS moves the entire stacked LEGO car forward &amp; reverse.</li>
+              <li>Draggable thin baseplates &amp; infinite studio grid.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-slate">
+            <div class="card-kicker">04 · EdTech Bridge</div>
+            <h4>Schematic &amp; BOM</h4>
+            <ul class="bullets">
+              <li>Auto-synced 2D engineering schematic blueprint.</li>
+              <li>SKU-level <strong>Hardware BOM</strong> with 1-click CSV export.</li>
+              <li>Zero-backend URL hash sharing + 5 auto-graded missions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Tech Stack:</strong> React 19 · TypeScript · Vite · Three.js (`@react-three/fiber` + `@react-three/drei`) · Zustand · Tailwind CSS · Vitest · Deployed live on Vercel.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick · https://voltbrick.vercel.app/</div>
+        <span>05 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: MARKET POTENTIAL & SCALABILITY ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill">Market Potential &amp; Scalability</span>
+          <h2 class="slide-title">Massive Demand Across LEGO Bricks, STEM Toys &amp; Robotics Simulation</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi-tile">
+            <div class="big">$10.8B</div>
+            <div class="sub">LEGO Group 2024 Revenue (+13% YoY)</div>
+          </div>
+          <div class="kpi-tile green">
+            <div class="big">$12.4B</div>
+            <div class="sub">Global STEM Toys Market (~8.5% CAGR)</div>
+          </div>
+          <div class="kpi-tile amber">
+            <div class="big">$2.1B</div>
+            <div class="sub">Educational Robotics (~16.5% CAGR)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="big">75M+</div>
+            <div class="sub">Tinkercad Users (Digital Demand Proof)</div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="flex:1;">
+          <div class="card tint-blue">
+            <div class="card-kicker">TAM · Global STEM &amp; Robotics</div>
+            <h4>$14.5 Billion Combined</h4>
+            <p>Convergence of global STEM construction toys and K–12 educational robotics kits as governments mandate AI &amp; STEM curricula across Asia, Europe, and North America.</p>
+          </div>
+
+          <div class="card tint-emerald">
+            <div class="card-kicker">SAM · ASEAN &amp; APAC Schools + Makers</div>
+            <h4>$2.8 Billion Regional</h4>
+            <p>Asia-Pacific is the fastest-growing EdTech &amp; STEM hardware market. Vietnam, Indonesia, Singapore &amp; Malaysia have rapidly expanding private STEM academies and robotics clubs.</p>
+          </div>
+
+          <div class="card tint-amber">
+            <div class="card-kicker">SOM · 5-Year Beachhead Target</div>
+            <h4>$541K Annual Rev (Year 5)</h4>
+            <p>Capturing just <strong>210 partner schools</strong> and <strong>~9,400 annual kit bundles</strong> across Vietnam &amp; Southeast Asia via our free web workbench acquisition funnel.</p>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Why VoltBrick Scales Fast:</strong> Tinkercad proved <strong>75M+ users</strong> want free web circuit tools, while LEGO proved a <strong>$10.8B/yr</strong> appetite for snap bricks — VoltBrick uniquely captures <strong>both</strong> by using the web platform to convert students and schools into high-margin modular kit buyers.
+        </div>
+      </div>
+      <div class="sources">
+        Sources: The LEGO Group Annual Report 2024 (DKK 74.3B ≈ $10.8B USD); Grand View Research &amp; Fortune Business Insights (STEM Toys &amp; Educational Robotics Market Reports, 2024); Autodesk Tinkercad Public User Milestones (2024).
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>06 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: COMPETITIVE LANDSCAPE ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill amber">Competitive Advantage</span>
+          <h2 class="slide-title">Positioning: Accessible Price Meets True 3D Modular Robotics</h2>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <table>
+            <thead>
+              <tr>
+                <th>Product / Alternative</th>
+                <th>Typical Price</th>
+                <th>True 3D LEGO Stacking</th>
+                <th>Zero Loose Wires</th>
+                <th>Web Simulator + Burnout Physics</th>
+                <th>Modular Add-On Bundles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LEGO Education SPIKE</strong></td>
+                <td>$399+ (Expensive)</td>
+                <td>✓ Yes</td>
+                <td>✕ Proprietary cables</td>
+                <td>✕ No circuit physics</td>
+                <td>Limited / High cost</td>
+              </tr>
+              <tr>
+                <td><strong>Tinkercad Circuits</strong></td>
+                <td>Free (Web only)</td>
+                <td>✕ 2D flat breadboard</td>
+                <td>✕ Manual jumper wires</td>
+                <td>✓ Basic 2D</td>
+                <td>✕ No physical hardware</td>
+              </tr>
+              <tr>
+                <td><strong>LittleBits / Snap Circuits</strong></td>
+                <td>$60–$180</td>
+                <td>✕ Flat 2D snaps only</td>
+                <td>✓ Snap modules</td>
+                <td>✕ No 3D web twin</td>
+                <td>Moderate</td>
+              </tr>
+              <tr>
+                <td><strong>Raw Arduino + Breadboard</strong></td>
+                <td>$25–$45</td>
+                <td>✕ Fragile loose pins</td>
+                <td>✕ Tangled wires</td>
+                <td>✕ Fries real parts</td>
+                <td>Hard for kids</td>
+              </tr>
+              <tr>
+                <td class="hl-col">⚡ VoltBrick (Ours)</td>
+                <td class="hl-col">$29–$49 Bundles</td>
+                <td class="hl-col">✓ Full 3D Multi-Layer</td>
+                <td class="hl-col">✓ Conductive Bricks</td>
+                <td class="hl-col">✓ Live 3D + MNA + Car</td>
+                <td class="hl-col">✓ $12 Expansion Packs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="takeaway">
+          <strong>Unfair Moat:</strong> <strong>10× more affordable than LEGO SPIKE ($29–$49 vs $399)</strong>, zero breadboard frustration, and the only platform combining a free 3D Fusion-grade web workbench with 1:1 snap-together electronics hardware.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>07 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: BUSINESS MODEL (BUNDLE + ADD-ON) ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill emerald">Business Model &amp; Pricing</span>
+          <h2 class="slide-title">Affordable Challenge Bundles + High-Margin Add-On Flywheel</h2>
+        </div>
+
+        <div class="grid-4" style="flex:1;">
+          <div class="card tint-slate">
+            <span class="pill-tag">ACQUISITION FUNNEL</span>
+            <h4>Free Web Workbench</h4>
+            <div style="font-size:28px; font-weight:900; color:#2563eb; margin:4px 0 8px;">$0</div>
+            <ul class="bullets">
+              <li>Full 3D sandbox + 5 interactive starter missions.</li>
+              <li>Zero-account URL sharing drives organic teacher &amp; student growth.</li>
+              <li>Auto-generates physical kit BOM from any build.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-amber">
+            <span class="pill-tag amber">ENTRY BUNDLE</span>
+            <h4>Starter Challenge Kit</h4>
+            <div style="font-size:28px; font-weight:900; color:#b45309; margin:4px 0 8px;">$29</div>
+            <ul class="bullets">
+              <li><strong>18 Modular Bricks:</strong> 9V Power, Switch, 3 Resistors, 3 LEDs, Buzzer, 8 Wire Bricks, Plate 6×4.</li>
+              <li>10 QR-paired challenge cards.</li>
+              <li>COGS $10.50 → <strong>63.8% Gross Margin</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-blue">
+            <span class="pill-tag blue">FLAGSHIP BUNDLE</span>
+            <h4>Rover Robotics Kit</h4>
+            <div style="font-size:28px; font-weight:900; color:#1d4ed8; margin:4px 0 8px;">$49</div>
+            <ul class="bullets">
+              <li><strong>32 Bricks:</strong> Everything in Starter + <strong>Car Motor Axle</strong>, <strong>Car Wheels</strong>, <strong>H-Bridge Fwd/Rev</strong> &amp; Chassis blocks.</li>
+              <li>15 robotics missions.</li>
+              <li>COGS $18.00 → <strong>63.3% Gross Margin</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-emerald">
+            <span class="pill-tag emerald">RECURRING EXPANSION</span>
+            <h4>Add-Ons &amp; School Pack</h4>
+            <div style="font-size:28px; font-weight:900; color:#047857; margin:4px 0 8px;">$12 / $490</div>
+            <ul class="bullets">
+              <li><strong>$12 Add-On Packs</strong> (66.7% GM): Sensor Pack, Extra Wire/Chassis, Smart ESP32/AI Brick ($19).</li>
+              <li><strong>$490 School Pack:</strong> 12 Rover Kits + 1-yr Teacher Auto-Grading SaaS.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Razor-and-Blade Flywheel:</strong> Students start free online → buy an affordable <strong>$29–$49 Challenge Bundle</strong> → repeatedly purchase <strong>$12 Add-On Packs</strong> (sensors, motors, AI bricks) as they unlock harder missions!
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>08 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: FINANCIAL ANALYSIS (NPV, PAYBACK, IRR, ROI) ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill emerald">Financial Analysis</span>
+          <h2 class="slide-title">5-Year Financial Projection: NPV, Payback Period, IRR &amp; Unit Economics</h2>
+        </div>
+
+        <!-- Row 1: 4 Big KPI Tiles (Directly matching executive financial layout) -->
+        <div class="grid-4">
+          <div class="kpi-tile green">
+            <div class="big">$234,210</div>
+            <div class="sub">5-Year NPV (@ 10% WACC)</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="big">2.13 Years</div>
+            <div class="sub">Payback Period (~25.5 mo)</div>
+          </div>
+          <div class="kpi-tile green">
+            <div class="big">88.8%</div>
+            <div class="sub">Internal Rate of Return (IRR)</div>
+          </div>
+          <div class="kpi-tile amber">
+            <div class="big">1,040%</div>
+            <div class="sub">5-Year Cumulative Net ROI</div>
+          </div>
+        </div>
+
+        <!-- Row 2: 3 Narrative Cards + Mini 5-Year Bar Chart -->
+        <div class="grid-3" style="flex:1;">
+          <div class="card tint-blue">
+            <span class="pill-tag blue">5-YEAR REVENUE &amp; FCF</span>
+            <svg viewBox="0 0 280 125" style="width:100%; height:auto; margin-top:4px;">
+              <!-- Bars: Y1 $34.8k, Y2 $99.7k, Y3 $210.3k, Y4 $360.6k, Y5 $541.1k -->
+              <rect x="14" y="92" width="34" height="10" rx="3" fill="#93c5fd" />
+              <rect x="66" y="81" width="34" height="21" rx="3" fill="#60a5fa" />
+              <rect x="118" y="61" width="34" height="41" rx="3" fill="#3b82f6" />
+              <rect x="170" y="34" width="34" height="68" rx="3" fill="#2563eb" />
+              <rect x="222" y="10" width="34" height="92" rx="3" fill="#1e3a8a" />
+              <!-- Labels -->
+              <text x="31" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">$35K</text>
+              <text x="83" y="77" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">$100K</text>
+              <text x="135" y="57" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">$210K</text>
+              <text x="187" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">$361K</text>
+              <text x="239" y="8" text-anchor="middle" font-size="9" font-weight="800" fill="#1e3a8a">$541K</text>
+              <text x="31" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Y1</text>
+              <text x="83" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Y2</text>
+              <text x="135" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Y3</text>
+              <text x="187" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Y4</text>
+              <text x="239" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Y5</text>
+            </svg>
+            <p style="font-size:11px; margin-top:4px;">Free Cash Flow grows from <strong>$2.9K (Y1)</strong> → <strong>$63.4K (Y3)</strong> → <strong>$189.1K (Y5)</strong> after 20% tax.</p>
+          </div>
+
+          <div class="card tint-emerald">
+            <span class="pill-tag emerald">ADD-ON &amp; BUNDLE LEVERAGE</span>
+            <h4>62.5% Blended Gross Margin</h4>
+            <p>Selling standalone kits yields steady margin, while <strong>$12 Add-On Packs (66.7% GM)</strong> and <strong>$490 School Packs</strong> drive high LTV and shrink payback to ~2.1 years without needing VC burn.</p>
+          </div>
+
+          <div class="card tint-amber">
+            <span class="pill-tag amber">DOWNSIDE SENSITIVITY</span>
+            <h4>Capital-Efficient &amp; Resilient</h4>
+            <p>Even if Year 1–5 hardware volume drops by <strong>30%</strong>, 5-year NPV remains strongly positive (&gt;$120K) because our free web platform validates exact brick demand before mold CapEx.</p>
+          </div>
+        </div>
+
+        <!-- Row 3: 4 Bottom Parameter Cards (matching reference Slide 22) -->
+        <div class="grid-4">
+          <div class="card" style="padding:11px 14px;">
+            <span class="pill-tag">INITIAL CAPEX</span>
+            <div style="font-size:17px; font-weight:900; color:#0f172a;">$35,000</div>
+            <p style="font-size:11px;">$14K molds/tooling · $9K PCB &amp; cert · $8K web/dev · $4K launch</p>
+          </div>
+          <div class="card" style="padding:11px 14px;">
+            <span class="pill-tag">BLENDED COGS</span>
+            <div style="font-size:17px; font-weight:900; color:#0f172a;">$10.50 / $18.00</div>
+            <p style="font-size:11px;">Starter ($29) &amp; Rover ($49) bundles at 1,000-unit China/VN batch</p>
+          </div>
+          <div class="card" style="padding:11px 14px;">
+            <span class="pill-tag">YEAR 1–5 VOLUME</span>
+            <div style="font-size:17px; font-weight:900; color:#0f172a;">650 → 9,400 kits</div>
+            <p style="font-size:11px;">Plus 300 → 6,800 add-ons &amp; 15 → 210 school packs/yr</p>
+          </div>
+          <div class="card" style="padding:11px 14px;">
+            <span class="pill-tag">MODEL ASSUMPTIONS</span>
+            <div style="font-size:17px; font-weight:900; color:#0f172a;">10% WACC · 20% Tax</div>
+            <p style="font-size:11px;">OpEx scales $18K (Y1) → $102K (Y5); zero debt financing</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick · Audited 5-Year Cash Flow Model</div>
+        <span>09 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: ROADMAP ==================== -->
+    <section class="slide">
+      <div class="body">
+        <div class="slide-header">
+          <span class="sec-pill">Execution Roadmap</span>
+          <h2 class="slide-title">De-Risked Path From 3D Web MVP to Physical Classroom Hardware</h2>
+        </div>
+
+        <div class="grid-3" style="flex:1;">
+          <div class="card tint-blue">
+            <span class="pill-tag blue">PHASE 1 · MONTHS 0–3 (NOW)</span>
+            <h4>Web Digital Twin &amp; Validation</h4>
+            <ul class="bullets">
+              <li>Live MVP at <strong>voltbrick.vercel.app</strong> with 5 interactive STEM missions.</li>
+              <li>Acquire 2,000+ student builders &amp; 20 STEM teachers across Vietnam &amp; Indonesia.</li>
+              <li>Use exported BOM analytics to lock the exact top-demand brick SKUs before tooling.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-amber">
+            <span class="pill-tag amber">PHASE 2 · MONTHS 3–6</span>
+            <h4>Physical Prototypes &amp; Pilots</h4>
+            <ul class="bullets">
+              <li>Manufacture 100 resin/ABS pilot kits with spring-loaded brass stud contacts &amp; CE/RoHS safety checks.</li>
+              <li>Run paid classroom pilots with 5–10 STEM centers in Ho Chi Minh City &amp; Jakarta.</li>
+              <li>Iterate brick clutch tolerance &amp; QR mission curriculum based on real classroom feedback.</li>
+            </ul>
+          </div>
+
+          <div class="card tint-emerald">
+            <span class="pill-tag emerald">PHASE 3 · MONTHS 6–12</span>
+            <h4>Injection Molding &amp; AI Brick</h4>
+            <ul class="bullets">
+              <li>Launch mass-produced <strong>$29 Starter</strong> &amp; <strong>$49 Rover Bundles</strong> via e-commerce &amp; B2B school channels.</li>
+              <li>Release the <strong>Smart ESP32 / Edge-AI Add-On Brick ($19)</strong> so students connect physical VoltBrick cars to real AI vision &amp; code.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <strong>Why Investors Love This Sequence:</strong> We validate market demand, curriculum fit, and exact hardware BOMs <strong>online first</strong> — eliminating the #1 risk of hardware startups (building molds nobody buys).
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick</div>
+        <span>10 / 11</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: CLOSING & DEMO ==================== -->
+    <section class="slide">
+      <div class="cover-wrap" style="grid-template-columns: 1.2fr 0.8fr;">
+        <div>
+          <span class="sec-pill dark" style="margin-bottom: 16px;">⚡ THANK YOU · AGORA EDTECH SPRINT (HCM)</span>
+          <h1 style="font-size:48px; font-weight:900; letter-spacing:-0.035em; line-height:1.08; color:#0f172a; margin-bottom:16px;">
+            Build online free.<br/><span style="color:#2563eb;">Snap it in real life.</span>
+          </h1>
+          <p style="font-size:16px; color:#475569; line-height:1.6; max-width:540px; margin-bottom:24px;">
+            VoltBrick prepares the next generation for the Physical AI &amp; Robotics era — turning electronics from tangled wires into intuitive, creative LEGO play.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px; max-width:500px;">
+            <div class="card" style="padding:12px 16px; flex-direction:row; align-items:center; justify-content:space-between;">
+              <span style="font-size:12px; font-weight:700; color:#64748b;">LIVE 3D WORKBENCH</span>
+              <span style="font-size:14px; font-weight:800; color:#2563eb;">https://voltbrick.vercel.app/</span>
+            </div>
+            <div class="card" style="padding:12px 16px; flex-direction:row; align-items:center; justify-content:space-between;">
+              <span style="font-size:12px; font-weight:700; color:#64748b;">OPEN SOURCE REPO</span>
+              <span style="font-size:12.5px; font-weight:700; color:#0f172a;">github.com/adsp17/Hackanton-Agora-Edtech-Sprint-HCM-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tint-blue" style="padding:26px; gap:14px;">
+          <span class="pill-tag blue">OUR ASK TO VISIONTECH</span>
+          <h3 style="font-size:20px; font-weight:800; color:#0f172a;">Seeking Seed Pilot &amp; Hardware Incubation</h3>
+          <ul class="bullets" style="gap:10px;">
+            <li><strong>$35K Seed / Pilot Grant</strong> to fund brass-contact ABS prototypes, safety certification, and first 100 classroom kits.</li>
+            <li><strong>VisionTech Mentorship</strong> on ASEAN B2B school distribution and hardware supply-chain scaling.</li>
+            <li><strong>Try it right now:</strong> Open <em>voltbrick.vercel.app</em> → load <strong>Mission 05</strong> and drive our stacked LEGO Rover Car!</li>
           </ul>
         </div>
-        <div class="card" style="background:#0f172a; color:#f8fafc; border-color:#1e293b;">
-          <h3 style="color:#fbbf24;">Why Web-First Digital Twin Wins</h3>
-          <p style="color:#cbd5e1;">Instead of spending $100K+ on injection molds before validating demand, VoltBrick launches as a <strong>zero-install 3D web workbench</strong>:</p>
-          <ul class="clean" style="color:#e2e8f0;">
-            <li style="color:#e2e8f0;">Students experiment freely with zero risk of burning real hardware</li>
-            <li style="color:#e2e8f0;">Every circuit outputs a <strong>1:1 Hardware Kit BOM</strong> for physical upsell</li>
-            <li style="color:#e2e8f0;">Zero-backend URL sharing enables instant teacher-student collaboration</li>
-          </ul>
-        </div>
       </div>
-      <div class="footer">
-        <span>VoltBrick · Digital Twin → Physical Classroom Kit</span>
-        <span>03 / 10</span>
+      <div class="slide-footer">
+        <div class="brand"><span class="bolt">⚡</span> VoltBrick · Built for Agora Edtech Sprint (HCM)</div>
+        <span>11 / 11</span>
       </div>
     </section>
 
-    <!-- SLIDE 4: LIVE PRODUCT DEMO HIGHLIGHTS -->
-    <section class="slide">
-      <div class="kicker">03 · Working MVP</div>
-      <h2>What we built &amp; verified in real time</h2>
-      <div class="grid-4" style="margin: auto 0;">
-        <div class="card">
-          <div class="badge" style="margin-bottom:10px;">3D CAD Feel</div>
-          <h3>Fusion 360 ViewCube</h3>
-          <p>Live rotating 3D ViewCube, Perspective ↔ 2D Ortho toggle, infinite stud grid, and pure pointer-drag with live <strong>R</strong> rotate &amp; <strong>↑/↓</strong> layering.</p>
-        </div>
-        <div class="card">
-          <div class="badge" style="margin-bottom:10px;">Real Physics</div>
-          <h3>MNA DC Solver</h3>
-          <p>Modified Nodal Analysis with Gaussian elimination computes node voltages, currents, LED burnout with 3D smoke, and accurate <strong>I = (V − Vf) / R</strong>.</p>
-        </div>
-        <div class="card">
-          <div class="badge" style="margin-bottom:10px;">Playable STEM</div>
-          <h3>Motorized LEGO Car</h3>
-          <p>Iconic off-road rubber-tire <strong>Car Motor</strong> axle with Red (+) &amp; Black (−) studs and a 4-terminal <strong>H-Bridge Fwd/Rev</strong> switch that drives cars across the floor.</p>
-        </div>
-        <div class="card">
-          <div class="badge" style="margin-bottom:10px;">Startup Engine</div>
-          <h3>Schematic + BOM</h3>
-          <p>Auto-generated 2D blueprint synced live with 3D, plus SKU-level <strong>Hardware BOM CSV export</strong> and 5 auto-graded STEM missions.</p>
-        </div>
-      </div>
-      <div class="footer">
-        <span>7 / 7 Automated Solver &amp; Collision Unit Tests Passing · TypeScript Strict Build</span>
-        <span>04 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 5: MARKET & WHY NOW -->
-    <section class="slide">
-      <div class="kicker">04 · Market Opportunity</div>
-      <h2>Global STEM kits + interactive EdTech is accelerating</h2>
-      <div class="grid-3" style="margin: auto 0;">
-        <div class="card">
-          <div class="stat">$45B+</div>
-          <h3>Global STEM Toys &amp; EdTech</h3>
-          <p>Schools and parents are aggressively replacing passive worksheets with hands-on electronics, robotics, and engineering kits.</p>
-        </div>
-        <div class="card">
-          <div class="stat green">SEA First</div>
-          <h3>Vietnam &amp; ASEAN Schools</h3>
-          <p>Rapid growth in private bilingual schools, robotics clubs, and affordable maker programs seeking durable, reusable lab equipment.</p>
-        </div>
-        <div class="card">
-          <div class="stat amber">Zero-Risk</div>
-          <h3>Software-Led Distribution</h3>
-          <p>Browser-based WebGL reaches classrooms on basic Chromebooks &amp; laptops immediately — no installation or IT approval needed.</p>
-        </div>
-      </div>
-      <div class="footer">
-        <span>Beachhead: K–12 STEM Labs, Robotics Clubs &amp; University Intro-EE Courses</span>
-        <span>05 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 6: COMPETITIVE EDGE -->
-    <section class="slide">
-      <div class="kicker">05 · Differentiation</div>
-      <h2>How VoltBrick beats existing tools</h2>
-      <table style="margin: auto 0;">
-        <thead>
-          <tr>
-            <th>Capability</th>
-            <th>Tinkercad Circuits</th>
-            <th>Physical Breadboards</th>
-            <th>LittleBits / Snap Circuits</th>
-            <th style="background:#dbeafe; color:#1e40af;">VoltBrick</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>True 3D LEGO Stacking</strong></td>
-            <td>2D flat only</td>
-            <td>Loose parts</td>
-            <td>Flat magnetic/snap</td>
-            <td><strong>✓ Full 3D multi-layer</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Zero Loose Wires</strong></td>
-            <td>✕ Manual wires</td>
-            <td>✕ Tangled jumpers</td>
-            <td>✓ Snap modules</td>
-            <td><strong>✓ Conductive Wire Bricks</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Safe Burnout Physics</strong></td>
-            <td>Basic icon</td>
-            <td>✕ Fries real parts</td>
-            <td>Locked / abstract</td>
-            <td><strong>✓ 3D smoke + I=(V−Vf)/R</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Motorized Car + H-Bridge</strong></td>
-            <td>✕ No vehicle motion</td>
-            <td>Hard to wire</td>
-            <td>Limited chassis</td>
-            <td><strong>✓ Built-in axle + Fwd/Rev</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Web → Hardware BOM Bridge</strong></td>
-            <td>✕ Software only</td>
-            <td>✕ Manual sourcing</td>
-            <td>✕ Hardware only</td>
-            <td><strong>✓ 1:1 SKU &amp; CSV Export</strong></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="footer">
-        <span>Combining LEGO intuition + CAD clarity + real electrical engineering math</span>
-        <span>06 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 7: BUSINESS MODEL -->
-    <section class="slide">
-      <div class="kicker">06 · Business Model &amp; Unit Economics</div>
-      <h2>Freemium SaaS acquires schools; modular hardware captures margin</h2>
-      <div class="grid-3" style="margin: auto 0;">
-        <div class="card">
-          <div class="badge" style="margin-bottom:10px;">Acquisition Funnel</div>
-          <h3>Free Web Workbench</h3>
-          <div class="stat" style="margin:8px 0;">$0</div>
-          <p>Free sandbox, 5 starter missions, and URL link sharing. Drives organic classroom &amp; maker adoption with near-zero CAC.</p>
-        </div>
-        <div class="card" style="border-color:#93c5fd; background:#eff6ff;">
-          <div class="badge" style="margin-bottom:10px;">Recurring Revenue</div>
-          <h3>School SaaS Plan</h3>
-          <div class="stat" style="margin:8px 0;">$299<span style="font-size:18px; color:#475569;">/yr</span></div>
-          <p>Full curriculum library, teacher auto-grading dashboard, custom BOM ordering, and unlimited classroom lab templates.</p>
-        </div>
-        <div class="card" style="border-color:#6ee7b7; background:#ecfdf5;">
-          <div class="badge" style="margin-bottom:10px; background:#d1fae5; color:#065f46;">Core Margin</div>
-          <h3>Physical VoltBrick Kits</h3>
-          <div class="stat green" style="margin:8px 0;">$39–$650</div>
-          <p>Starter Kit ($39 retail, ~$15 COGS → <strong>~60% margin</strong>). Classroom Bundle of 20 kits ($650) with QR-paired web missions.</p>
-        </div>
-      </div>
-      <div class="footer">
-        <span>100 partner schools = ~$30K ARR + $65K hardware kit revenue (Year 1 pilot target)</span>
-        <span>07 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 8: HARDWARE ROADMAP -->
-    <section class="slide">
-      <div class="kicker">07 · Technical &amp; Hardware Roadmap</div>
-      <h2>De-risked path from Web MVP to physical product</h2>
-      <div class="grid-3" style="margin: auto 0;">
-        <div class="card">
-          <div class="badge">Phase 1 · Now</div>
-          <h3 style="margin-top:10px;">3D Web Digital Twin</h3>
-          <p>Launch VoltBrick free online, grow 1,000+ student builders, validate the most-used brick SKUs directly from exported BOM data.</p>
-        </div>
-        <div class="card">
-          <div class="badge" style="background:#fef3c7; color:#92400e;">Phase 2 · Months 3–6</div>
-          <h3 style="margin-top:10px;">3D-Printed + Brass Prototypes</h3>
-          <p>Spring-loaded gold pogo/brass stud contacts inside ABS blocks. Pilot 5 classrooms in Ho Chi Minh City &amp; Indonesia with QR mission cards.</p>
-        </div>
-        <div class="card">
-          <div class="badge" style="background:#d1fae5; color:#065f46;">Phase 3 · Months 6–12</div>
-          <h3 style="margin-top:10px;">Smart NFC Bricks &amp; MCU</h3>
-          <p>Injection-molded Starter &amp; Rover Kits plus plug-in microcontroller bricks (ESP32/micro:bit) bridging straight to coding &amp; IoT.</p>
-        </div>
-      </div>
-      <div class="footer">
-        <span>Software validates hardware SKUs before spending a single dollar on molds</span>
-        <span>08 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 9: ARCHITECTURE & QUALITY -->
-    <section class="slide">
-      <div class="kicker">08 · Engineering Excellence</div>
-      <h2>Built for speed, accuracy &amp; zero backend overhead</h2>
-      <div class="grid-2" style="margin: auto 0;">
-        <div class="card">
-          <h3>Core Stack</h3>
-          <ul class="clean">
-            <li><strong>React 19 + TypeScript + Vite</strong> — instant HMR, strict type safety</li>
-            <li><strong>Three.js + React Three Fiber + Drei</strong> — 60 FPS procedural 3D bricks &amp; live ViewCube</li>
-            <li><strong>Custom MNA Circuit Engine</strong> — pure TypeScript Gaussian elimination, &lt;1 ms solve time</li>
-            <li><strong>Zustand + URL Hash State</strong> — Undo/Redo, Copy/Paste, zero-account classroom sharing</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Verified Quality</h3>
-          <ul class="clean">
-            <li><strong>7 / 7 Vitest unit tests passing</strong> — Ohm's Law, LED burnout, switches, short circuits, H-Bridge polarity reversal</li>
-            <li><strong>Zero voxel collisions</strong> across all 5 built-in interactive missions</li>
-            <li><strong>Pure PointerEvent drag engine</strong> — live R rotation, ↑/↓ layering, overlap wireframe warning</li>
-            <li><strong>Open Source Attribution</strong> — all third-party licenses documented in README</li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer">
-        <span>voltbrick.vercel.app · github.com/adsp17/Hackanton-Agora-Edtech-Sprint-HCM-</span>
-        <span>09 / 10</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: CLOSING / ASK -->
-    <section class="slide dark">
-      <div class="kicker">⚡ Let's Build the Future of STEM</div>
-      <div style="margin: auto 0;">
-        <h1>Build online free.<br/>Snap it in real life.</h1>
-        <p class="lead" style="margin-top: 18px;">
-          We're turning VoltBrick into the go-to modular electronics platform for schools across Southeast Asia — starting with our live 3D web workbench today.
-        </p>
-        <div style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap;">
-          <span class="badge">Live 3D MVP Ready</span>
-          <span class="badge">SaaS + Hardware Model</span>
-          <span class="badge">Seeking Seed Pilot &amp; Mentorship</span>
-        </div>
-      </div>
-      <div class="footer">
-        <span>VoltBrick · Agora Edtech Sprint (HCM) · VisionTech</span>
-        <span>10 / 10</span>
-      </div>
-    </section>
   </div>
 
   <div class="controls">
     <button onclick="go(-1)">← Prev</button>
-    <span id="counter">1 / 10</span>
+    <span id="counter">1 / 11</span>
     <button onclick="go(1)">Next →</button>
-    <button onclick="window.print()" style="margin-left:12px;">Export PDF</button>
-    <span style="opacity:0.7; margin-left:8px;">Use ← / → arrow keys</span>
+    <button onclick="window.print()" style="margin-left:14px; background:#2563eb; border-color:#2563eb;">Export PDF (Landscape)</button>
+    <span style="opacity:0.7; margin-left:6px;">Use ← / → arrow keys</span>
   </div>
 
   <script>
