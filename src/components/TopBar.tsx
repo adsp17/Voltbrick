@@ -12,6 +12,8 @@ import {
   Tag,
   Trash2,
   Undo2,
+  Volume2,
+  VolumeX,
   Zap,
 } from 'lucide-react';
 import { BRICK_WIRE_COLORS, type ViewMode } from '../types/circuit';
@@ -35,6 +37,8 @@ export function TopBar() {
     historyFuture,
     showLabels,
     toggleLabels,
+    soundEnabled,
+    toggleSound,
     activeBrickColor,
     setActiveBrickColor,
     isSimulating,
@@ -132,6 +136,18 @@ export function TopBar() {
             }`}
           >
             <Tag className="h-4 w-4" />
+          </button>
+
+          <button
+            onClick={toggleSound}
+            title={soundEnabled ? 'Mute tactile LEGO sound effects' : 'Enable tactile LEGO sound effects'}
+            className={`rounded-lg p-1.5 transition-colors ${
+              soundEnabled
+                ? 'bg-blue-50 text-blue-600'
+                : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
+            }`}
+          >
+            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </button>
 
           {/* Wire-Brick Color Selector */}

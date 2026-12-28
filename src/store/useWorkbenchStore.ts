@@ -14,6 +14,54 @@ import { CHALLENGES } from '../engine/challenges';
 import { clampGridOrigin, computeAutoStackLayer, wouldCollideAtLayer } from '../engine/geometry';
 import { solveCircuit } from '../engine/solver';
 import { decodeCircuitFromHash } from '../engine/share';
+import { sfx } from '../engine/sfx';
+
+function syncCircuitAudio(
+  prevSim: CircuitSimulationResult,
+  nextSim: CircuitSimulationResult,
+  prevBricks: BrickInstance[],
+  nextBricks: BrickInstance[],
+  activeChallengeId: string | null,
+  isSimulating: boolean,
+): void {
+  if (!isSimulating) {
+    sfx.setMotorHum(false);
+    return;
+  }
+
+  // 1. Detect newly burned LED or short circuit
+  const prevBurned =
+    prevSim.hasShortCircuit ||
+    Object.values(prevSim.bricks).some((b) => b.status === 'burned');
+  const nextBurned =
+    nextSim.hasShortCircuit ||
+    Object.values(nextSim.bricks).some((b) => b.status === 'burned');
+  if (nextBurned && !prevBurned) {
+    sfx.playBurnSizzle();
+  }
+
+  // 2. Detect mission newly passed -> warm success chime!
+  if (activeChallengeId) {
+    const ch = CHALLENGES.find((c) => c.id === activeChallengeId);
+    if (ch) {
+      const wasPassed = ch.evaluate(prevBricks, prevSim).passed;
+      const nowPassed = ch.evaluate(nextBricks, nextSim).passed;
+      if (nowPassed && !wasPassed) {
+        sfx.playSuccessChime();
+      }
+    }
+  }
+
+  // 3. Continuous DC Rover Motor hum when a drive_motor is spinning
+  const activeDriveMa = nextBricks
+    .filter((b) => b.kind === 'drive_motor')
+    .reduce((max, b) => Math.max(max, Math.abs(nextSim.bricks[b.id]?.currentMa ?? 0)), 0);
+  if (activeDriveMa > 15) {
+    sfx.setMotorHum(true, Math.min(1.3, 0.8 + activeDriveMa / 220));
+  } else {
+    sfx.setMotorHum(false);
+  }
+}
 
 const MAX_HISTORY = 40;
 let idCounter = 100;
@@ -65,6 +113,7 @@ interface WorkbenchState {
   cameraTrigger: number;
   showLabels: boolean;
   showBaseplate: boolean;
+  soundEnabled: boolean;
   rightPanelOpen: boolean;
   shareModalOpen: boolean;
   activeChallengeId: string | null;
@@ -89,6 +138,7 @@ interface WorkbenchState {
   triggerCameraPreset: (preset: CameraPreset) => void;
   toggleLabels: () => void;
   toggleBaseplate: () => void;
+  toggleSound: () => void;
   setRightPanelOpen: (open: boolean) => void;
   setShareModalOpen: (open: boolean) => void;
   setActiveBrickColor: (hex: string) => void;
@@ -144,6 +194,7 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
   cameraTrigger: 0,
   showLabels: false, // Clean authentic LEGO aesthetic! Printed graphics on bricks already identify every part
   showBaseplate: false, // Open free-build studio floor by default — no forced giant baseplate!
+  soundEnabled: true,
   rightPanelOpen: true,
   shareModalOpen: false,
   activeChallengeId: initialHash ? null : defaultChallenge.id,
@@ -173,13 +224,22 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     })),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   toggleBaseplate: () => set((s) => ({ showBaseplate: !s.showBaseplate })),
+  toggleSound: () =>
+    set((s) => {
+      const next = !s.soundEnabled;
+      sfx.setEnabled(next);
+      if (next) sfx.playUiClick();
+      return { soundEnabled: next };
+    }),
   setRightPanelOpen: (rightPanelOpen) => set({ rightPanelOpen }),
   setShareModalOpen: (shareModalOpen) => set({ shareModalOpen }),
   setActiveBrickColor: (activeBrickColor) => set({ activeBrickColor }),
   setDraggingBrickId: (draggingBrickId) => set({ draggingBrickId }),
   setCatalogDragKind: (catalogDragKind) => set({ catalogDragKind, catalogDragRotation: 0 }),
-  rotateCatalogDrag: () =>
-    set((s) => ({ catalogDragRotation: ((s.catalogDragRotation + 1) % 4) as 0 | 1 | 2 | 3 })),
+  rotateCatalogDrag: () => {
+    sfx.playSwitchClick();
+    set((s) => ({ catalogDragRotation: ((s.catalogDragRotation + 1) % 4) as 0 | 1 | 2 | 3 }));
+  },
 
   addBrick: (kind, gx, gz, rotation = 0) => {
     const state = get();
@@ -208,12 +268,15 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     };
 
     const bricks = [...state.bricks, newBrick];
+    const nextSim = solveCircuit(bricks);
+    sfx.playLegoSnap();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
       historyPast: past,
       historyFuture: [],
       selectedBrickId: newBrick.id,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -250,7 +313,13 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     });
   },
 
-  commitBrickMove: () => set({ draggingBrickId: null }),
+  commitBrickMove: () => {
+    const state = get();
+    if (state.draggingBrickId) {
+      sfx.playLegoSnap();
+    }
+    set({ draggingBrickId: null });
+  },
 
   nudgeSelectedLayer: (delta) => {
     const state = get();
@@ -265,11 +334,14 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     const bricks = state.bricks.map((b) =>
       b.id === target.id ? { ...b, layer: candidate } : b,
     );
+    const nextSim = solveCircuit(bricks);
+    sfx.playLegoSnap();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
       historyPast: past,
       historyFuture: [],
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -297,11 +369,14 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
         : b,
     );
 
+    const nextSim = solveCircuit(bricks);
+    sfx.playSwitchClick();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
       historyPast: past,
       historyFuture: [],
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -310,12 +385,15 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     if (!state.selectedBrickId) return;
     const past = [...state.historyPast, snapshotOf(state)].slice(-MAX_HISTORY);
     const bricks = state.bricks.filter((b) => b.id !== state.selectedBrickId);
+    const nextSim = solveCircuit(bricks);
+    sfx.playSwitchClick();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
       historyPast: past,
       historyFuture: [],
       selectedBrickId: null,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -347,13 +425,16 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     };
 
     const bricks = [...state.bricks, clone];
+    const nextSim = solveCircuit(bricks);
+    sfx.playLegoSnap();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
       clipboardBrick: clone, // Repeated Ctrl+V steps cleanly diagonally!
       historyPast: past,
       historyFuture: [],
       selectedBrickId: clone.id,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -380,18 +461,24 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     const bricks = state.bricks.map((b) =>
       b.id === id ? { ...b, switchClosed: !b.switchClosed } : b,
     );
+    const nextSim = solveCircuit(bricks);
+    sfx.playSwitchClick();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
   setDriveMode: (id, mode) => {
     const state = get();
     const bricks = state.bricks.map((b) => (b.id === id ? { ...b, driveMode: mode } : b));
+    const nextSim = solveCircuit(bricks);
+    sfx.playSwitchClick();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -403,9 +490,12 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
       const idx = order.indexOf(b.driveMode ?? 'stop');
       return { ...b, driveMode: order[(idx + 1) % order.length] };
     });
+    const nextSim = solveCircuit(bricks);
+    sfx.playSwitchClick();
+    syncCircuitAudio(state.simResult, nextSim, state.bricks, bricks, state.activeChallengeId, state.isSimulating);
     set({
       bricks,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 
@@ -442,6 +532,8 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
   clearBoard: () => {
     const state = get();
     const past = [...state.historyPast, snapshotOf(state)].slice(-MAX_HISTORY);
+    sfx.setMotorHum(false);
+    sfx.playUiClick();
     set({
       bricks: [],
       historyPast: past,
@@ -453,10 +545,16 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
   },
 
   toggleSimulation: () =>
-    set((s) => ({
-      isSimulating: !s.isSimulating,
-      simResult: solveCircuit(s.bricks),
-    })),
+    set((s) => {
+      const nextSimState = !s.isSimulating;
+      const nextSim = solveCircuit(s.bricks);
+      sfx.playSwitchClick();
+      syncCircuitAudio(s.simResult, nextSim, s.bricks, s.bricks, s.activeChallengeId, nextSimState);
+      return {
+        isSimulating: nextSimState,
+        simResult: nextSim,
+      };
+    }),
 
   loadChallenge: (challengeId) => {
     const ch = CHALLENGES.find((c) => c.id === challengeId);
@@ -464,6 +562,9 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
     const state = get();
     const past = [...state.historyPast, snapshotOf(state)].slice(-MAX_HISTORY);
     const bricks = structuredClone(ch.bricks);
+    const nextSim = solveCircuit(bricks);
+    sfx.playUiClick();
+    syncCircuitAudio(solveCircuit([]), nextSim, [], bricks, ch.id, true);
     set({
       projectTitle: ch.title,
       bricks,
@@ -473,7 +574,7 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
       activeChallengeId: ch.id,
       viewMode: 'builder',
       isSimulating: true,
-      simResult: solveCircuit(bricks),
+      simResult: nextSim,
     });
   },
 

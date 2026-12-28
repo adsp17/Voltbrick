@@ -7,3 +7,6 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+demo-video/
+*.mp4
+*.webm
